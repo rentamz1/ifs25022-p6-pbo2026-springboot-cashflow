@@ -1,0 +1,745 @@
+html, body {
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--lumo-contrast-5pct);
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(119, 226, 190, 0.18), transparent 34%),
+        radial-gradient(ellipse at 100% 10%, rgba(107, 141, 255, 0.12), transparent 32%);
+    color: #17223b;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+button, [part="menu-bar-button"], vaadin-menu-bar-button,
+vaadin-button, vaadin-tab, vaadin-grid-sorter,
+a, .link, [role="tab"] {
+    cursor: pointer;
+}
+
+button:disabled, vaadin-button[disabled] {
+    cursor: not-allowed;
+}
+
+vaadin-app-layout::part(navbar) {
+    min-height: 78px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e8edf5;
+    box-shadow: 0 4px 18px rgba(24, 39, 75, 0.04);
+}
+
+vaadin-app-layout::part(drawer) {
+    background: rgba(255, 255, 255, 0.96);
+    border-right: 1px solid #e8edf5;
+}
+
+vaadin-app-layout::part(content) {
+    background: transparent;
+}
+
+.app-navbar {
+    box-sizing: border-box;
+    padding: 0 28px;
+    gap: 14px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #18a879, #087b61);
+    box-shadow: 0 8px 16px rgba(15, 150, 106, 0.2);
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.app-title {
+    margin: 0;
+    color: #17223b;
+    font-size: 1.14rem;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}
+
+.app-subtitle {
+    color: #8290a8;
+    font-size: 0.76rem;
+}
+
+.nav-user {
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.nav-user-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 12px;
+    background: #e4f6ef;
+    color: #087b61;
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.nav-user-avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.profile-photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.nav-user-copy {
+    gap: 2px;
+}
+
+.nav-user-name {
+    max-width: 180px;
+    overflow: hidden;
+    color: #283650;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-user-role {
+    color: #8290a8;
+    font-size: 0.68rem;
+}
+
+.nav-section-title {
+    display: block;
+    margin: 28px 20px 10px;
+    color: #99a4b7;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    margin: 3px 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    gap: 12px;
+    color: #65728a;
+    font-size: 0.91rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.nav-link:hover {
+    transform: translateX(2px);
+    background: #eef8f4;
+    color: #087b61;
+}
+
+.nav-link:focus-visible,
+.auth-link:focus-visible {
+    outline: 3px solid rgba(21, 147, 109, 0.28);
+    outline-offset: 2px;
+}
+
+.logout-button {
+    margin: 18px 12px 12px;
+    justify-content: flex-start;
+    color: #bd5260;
+}
+
+.finance-view {
+    box-sizing: border-box;
+    width: min(100%, 1200px);
+    max-width: 1200px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 40px);
+    gap: 22px;
+}
+
+.page-intro {
+    gap: 5px;
+}
+
+.page-heading {
+    margin: 0;
+    color: #17223b;
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+}
+
+.page-introduction {
+    color: #78859b;
+    font-size: 0.94rem;
+}
+
+.auth-view {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-view.login-view,
+.auth-view.register-view {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(135deg, #073e35, #087b61 58%, #0b916d);
+}
+
+.login-view::before,
+.login-view::after,
+.register-view::before,
+.register-view::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.login-view::before,
+.register-view::before {
+    top: -310px;
+    right: -170px;
+    width: min(68vw, 680px);
+    aspect-ratio: 1;
+    box-shadow: 0 0 0 52px rgba(255, 255, 255, 0.035),
+        0 0 0 104px rgba(255, 255, 255, 0.025);
+}
+
+.login-view::after,
+.register-view::after {
+    bottom: -340px;
+    left: -190px;
+    width: min(62vw, 620px);
+    aspect-ratio: 1;
+    box-shadow: 0 0 0 48px rgba(255, 255, 255, 0.035),
+        0 0 0 96px rgba(255, 255, 255, 0.025);
+}
+
+.auth-card, .page-card {
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e8edf5;
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(33, 51, 84, 0.08);
+}
+
+.auth-card {
+    padding: 34px;
+    gap: 15px;
+}
+
+.login-card,
+.register-card {
+    position: relative;
+    padding: clamp(28px, 5vw, 44px);
+    gap: 14px;
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 28px 80px rgba(2, 35, 29, 0.26);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.login-brand-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #19a978, #087b61);
+    box-shadow: 0 9px 18px rgba(8, 123, 97, 0.2);
+    color: white;
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.login-brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.login-brand-name {
+    color: #17223b;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.login-brand-caption {
+    color: #91a096;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.login-card .auth-title,
+.register-card .auth-title {
+    margin-top: 6px;
+    font-size: clamp(1.55rem, 4vw, 1.8rem);
+}
+
+.auth-title {
+    margin: 0;
+    color: #17223b;
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.auth-subtitle {
+    margin-bottom: 8px;
+    color: #7d899e;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.auth-card vaadin-text-field,
+.auth-card vaadin-password-field,
+.auth-submit {
+    width: 100%;
+}
+
+.login-card vaadin-text-field::part(input-field),
+.login-card vaadin-password-field::part(input-field),
+.register-card vaadin-text-field::part(input-field),
+.register-card vaadin-password-field::part(input-field) {
+    border: 1px solid #e4ece7;
+    border-radius: 11px;
+    background: #f8faf9;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.login-card vaadin-text-field[focused]::part(input-field),
+.login-card vaadin-password-field[focused]::part(input-field),
+.register-card vaadin-text-field[focused]::part(input-field),
+.register-card vaadin-password-field[focused]::part(input-field) {
+    border-color: #15936d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(21, 147, 109, 0.12);
+}
+
+.auth-submit {
+    margin-top: 4px;
+}
+
+.login-card .auth-submit,
+.register-card .auth-submit {
+    min-height: 48px;
+    margin-top: 8px;
+    border-radius: 11px;
+    box-shadow: 0 8px 18px rgba(8, 123, 97, 0.18);
+    font-size: 0.96rem;
+}
+
+.login-keyboard-hint {
+    align-self: center;
+    margin-top: -7px;
+    color: #8b97a5;
+    font-size: 0.76rem;
+}
+
+.register-card .auth-link {
+    margin-top: 0;
+}
+
+.auth-link {
+    align-self: center;
+    margin-top: 4px;
+    color: #087b61;
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: #075b49;
+    text-decoration: underline;
+}
+
+.page-card {
+    width: 100%;
+    padding: 24px;
+    gap: 18px;
+}
+
+.page-card > vaadin-grid {
+    width: 100%;
+}
+
+.page-card-title {
+    color: #283650;
+    font-size: 1.08rem;
+    font-weight: 720;
+    letter-spacing: -0.02em;
+}
+
+.summary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.summary-card {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-width: 190px;
+    flex: 1 1 190px;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(33, 51, 84, 0.045);
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #e6f8f1, #f3fcf8);
+    border-color: #d7f0e5;
+    color: #087b61;
+}
+
+.income-card {
+    background: linear-gradient(135deg, #eaf8f1, #f7fcf9);
+    border-color: #d7f0e5;
+    color: #16875d;
+}
+
+.expense-card {
+    background: linear-gradient(135deg, #fff2f0, #fff9f8);
+    border-color: #ffe4df;
+    color: #bd5b4c;
+}
+
+.count-card {
+    background: linear-gradient(135deg, #f3f0ff, #faf9ff);
+    border-color: #e8e2ff;
+    color: #7153b8;
+}
+
+.summary-label {
+    color: #758198;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.summary-icon-wrap {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.summary-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.balance-icon {
+    color: #087b61;
+}
+
+.income-icon {
+    color: #16875d;
+}
+
+.expense-icon {
+    color: #bd5b4c;
+}
+
+.count-icon {
+    color: #7153b8;
+}
+
+.summary-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.summary-value {
+    color: #26344f;
+    font-size: clamp(1.12rem, 1.8vw, 1.45rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.currency-value {
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.row-actions {
+    align-items: center;
+    gap: 2px;
+}
+
+.transaction-toolbar {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.transaction-toolbar vaadin-text-field {
+    flex: 1 1 220px;
+}
+
+.transaction-toolbar vaadin-combo-box {
+    flex: 1 1 155px;
+}
+
+.cashflow-grid {
+    overflow: hidden;
+    min-height: 300px;
+    height: 420px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 10px 28px rgba(33, 51, 84, 0.045);
+}
+
+.cashflow-grid::part(header-cell) {
+    background: #f8fafc;
+    color: #69768d;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.cashflow-grid::part(body-cell) {
+    color: #394760;
+    font-size: 0.87rem;
+}
+
+.transaction-form {
+    gap: 16px;
+}
+
+.transaction-form vaadin-text-field,
+.transaction-form vaadin-combo-box,
+.transaction-form vaadin-upload {
+    width: 100%;
+}
+
+.ai-content {
+    gap: 12px;
+}
+
+.ai-content vaadin-text-area {
+    width: 100%;
+}
+
+.ai-guidance {
+    color: #78859b;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.ai-result-status {
+    min-height: 1.3em;
+    color: #087b61;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.ai-content vaadin-progress-bar {
+    width: 100%;
+}
+
+vaadin-button {
+    border-radius: 10px;
+    font-weight: 650;
+}
+
+vaadin-button[theme~="primary"] {
+    --vaadin-button-background: #0a906a;
+    --vaadin-button-text-color: white;
+}
+
+vaadin-dialog-overlay::part(header) {
+    background: #2563EB;
+    color: white;
+    padding: 14px 18px;
+}
+
+vaadin-dialog-overlay::part(header) vaadin-button,
+vaadin-dialog-overlay::part(header) [slot="title"] {
+    color: white;
+}
+
+.dialog-badge {
+    align-self: center;
+    margin-left: auto;
+    padding: 4px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    font-size: 0.64rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+}
+
+.modal-footer, vaadin-dialog-overlay::part(footer) {
+    justify-content: flex-end;
+    padding: 12px 16px;
+    border-top: 1px solid #dfe3ea;
+    background: #F3F4F6;
+}
+
+@media (max-width: 700px) {
+    .app-navbar {
+        padding: 0 18px;
+    }
+
+    .nav-user {
+        gap: 0;
+        padding: 5px;
+        border: 0;
+        background: transparent;
+    }
+
+    .nav-user-copy {
+        display: none;
+    }
+
+    .finance-view {
+        padding: 20px 16px;
+        gap: 16px;
+    }
+
+    .page-card {
+        padding: 18px;
+    }
+
+    .cashflow-grid {
+        height: 340px;
+    }
+
+    .summary-card {
+        min-width: 145px;
+        flex-basis: 145px;
+        padding: 15px;
+    }
+
+    .summary-icon-wrap {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .auth-card {
+        padding: 26px 22px;
+    }
+}
+
+vaadin-menu-bar-item,
+vaadin-context-menu-item,
+vaadin-drawer-toggle,
+vaadin-upload vaadin-button,
+vaadin-upload::part(upload-button),
+vaadin-avatar {
+    cursor: pointer;
+}
+
+vaadin-menu-bar-item[disabled],
+vaadin-context-menu-item[disabled] {
+    cursor: not-allowed;
+}
+
+vaadin-upload vaadin-button[disabled],
+vaadin-drawer-toggle[disabled] {
+    cursor: default;
+}
+
+.nav-avatar {
+    --vaadin-avatar-size: 40px;
+}
+
+.proof-thumbnail {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #dfe3ea;
+    cursor: pointer;
+}
+
+.proof-empty {
+    color: #8a94a8;
+}
+
+/* Indikator loading global Vaadin: glowing bar di atas layar */
+.v-loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2563EB, #0a906a, #2563EB);
+    background-size: 200% 100%;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.7), 0 0 5px rgba(10, 144, 106, 0.6);
+    animation: cashflow-glow 1.2s linear infinite;
+    pointer-events: none;
+}
+
+.v-loading-indicator[style*="display: none"] {
+    animation: none;
+}
+
+@keyframes cashflow-glow {
+    from { background-position: 200% 0; }
+    to { background-position: 0 0; }
+}
+
+/* Cursor pointer / disabled */
+vaadin-checkbox, vaadin-combo-box::part(toggle-button), vaadin-select, vaadin-upload-file,
+.row-actions vaadin-button, vaadin-grid-sorter, [part~="sorter"] {
+    cursor: pointer;
+}
+
+vaadin-button[disabled],
+vaadin-menu-bar-item[disabled],
+vaadin-upload vaadin-button[disabled] {
+    cursor: not-allowed;
+}
+
+/* Preview gambar: scroll otomatis saat zoom */
+vaadin-dialog-overlay::part(content) {
+    overflow: auto;
+}
