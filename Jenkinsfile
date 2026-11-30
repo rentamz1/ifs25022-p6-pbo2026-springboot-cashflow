@@ -38,11 +38,12 @@ pipeline {
                 sh '''
                     set -e
                     java -version
+                    chmod +x mvnw
                     mkdir -p "$MAVEN_LOCAL_REPO"
                     if [ ! -f .env ]; then
                         cp .env.example .env
                     fi
-                    mvn -B clean verify -Pproduction \
+                    ./mvnw -B clean verify -Pproduction \
                         -Dmaven.repo.local="$MAVEN_LOCAL_REPO"
                     ls -lh target/*.jar || true
                     ls -lh target/site/jacoco/jacoco.xml || true

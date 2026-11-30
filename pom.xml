@@ -13,7 +13,7 @@
 
     <groupId>org.delcom</groupId>
     <artifactId>ifs25022-p6-pbo2026-springboot-cashflow</artifactId>
-    <version>1.0.0</version>
+    <version>0.0.1-SNAPSHOT</version>
     <name>ifs25022-p6-pbo2026-springboot-cashflow</name>
 
     <properties>
