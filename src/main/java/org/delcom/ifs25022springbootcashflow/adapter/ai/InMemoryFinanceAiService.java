@@ -105,7 +105,7 @@ public class InMemoryFinanceAiService implements IFinanceAiService {
                 current = current.signum() == 0 ? BigDecimal.TEN : current.multiply(BigDecimal.TEN);
             } else if ("belas".equals(token)) {
                 current = current.add(BigDecimal.TEN);
-            } else if ("ratus".equals(token)) {
+            } else {
                 total = total.add((current.signum() == 0 ? BigDecimal.ONE : current)
                         .multiply(BigDecimal.valueOf(100)));
                 current = BigDecimal.ZERO;

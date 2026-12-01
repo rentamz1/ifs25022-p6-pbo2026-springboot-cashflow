@@ -114,10 +114,20 @@ class AppConfigTest {
         local.setProperty("OPENAI_API_KEY", "configured-key");
         assertInstanceOf(InMemoryFinanceAiService.class, config.financeAiService(local));
 
+        MockEnvironment inMemory = new MockEnvironment();
+        inMemory.setProperty("AI_PROVIDER", "inmemory");
+        assertInstanceOf(InMemoryFinanceAiService.class, config.financeAiService(inMemory));
+
         MockEnvironment legacyKey = new MockEnvironment();
         legacyKey.setProperty("AI_PROVIDER", "online");
         legacyKey.setProperty("OPENAI_KEY", "legacy-key");
         assertInstanceOf(OpenAiFinanceService.class, config.financeAiService(legacyKey));
+
+        MockEnvironment blankPrimaryKey = new MockEnvironment();
+        blankPrimaryKey.setProperty("AI_PROVIDER", "openai");
+        blankPrimaryKey.setProperty("OPENAI_API_KEY", " ");
+        blankPrimaryKey.setProperty("OPENAI_KEY", "legacy-key");
+        assertInstanceOf(OpenAiFinanceService.class, config.financeAiService(blankPrimaryKey));
 
         MockEnvironment bothKeys = new MockEnvironment();
         bothKeys.setProperty("OPENAI_API_KEY", "primary-key");

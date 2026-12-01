@@ -169,12 +169,12 @@ public class OpenAiFinanceService implements IFinanceAiService {
     }
 
     private boolean isTextContent(JsonNode node) {
-        return node != null && node.isObject() && node.has("text")
+        return node.isObject() && node.has("text")
                 && ("text".equals(node.path("type").asText()) || !node.has("description"));
     }
 
     private void addTransaction(List<AiGeneratedTransaction> result, JsonNode node) {
-        if (node == null || !node.isObject()) {
+        if (!node.isObject()) {
             return;
         }
         String description = node.path("description").asText("").trim();

@@ -137,6 +137,8 @@ class AdapterTest {
         FileStorage storage = new FileStorage(uploadDirectory.toString());
 
         try {
+            assertThrows(IllegalArgumentException.class, () -> storage.resolve(null));
+            assertThrows(IllegalArgumentException.class, () -> storage.resolve(" "));
             assertThrows(IllegalArgumentException.class,
                     () -> storage.resolve("../upload-safety-sentinel.txt"));
             assertThrows(IllegalArgumentException.class,
@@ -155,6 +157,7 @@ class AdapterTest {
         OpenAiFinanceService service = new OpenAiFinanceService(
                 null, null, null);
         assertTrue(service.parse(null).isEmpty());
+        assertTrue(service.parse(" ").isEmpty());
         assertTrue(service.parse("{}").isEmpty());
         var generated = service.parse("""
                 [{"description":"Gaji","amount":1000000,"type":"INCOME"},
@@ -166,6 +169,20 @@ class AdapterTest {
         assertEquals(TransactionType.INCOME, generated.get(0).getType());
         assertEquals(TransactionType.EXPENSE, generated.get(1).getType());
         assertEquals(TransactionType.EXPENSE, generated.get(2).getType());
+    }
+
+    @Test
+    void openAiParserRejectsMalformedNodesAndHandlesMissingChoices() {
+        OpenAiFinanceService service = new OpenAiFinanceService(null, null, null);
+
+        assertTrue(service.parse("not json [").isEmpty());
+        assertTrue(service.parse("not json [broken]").isEmpty());
+        assertTrue(service.parse("{\"choices\":[{}]}").isEmpty());
+        assertTrue(service.parse("{\"choices\":{}}").isEmpty());
+        assertTrue(service.parse("[null,1,[]]").isEmpty());
+        assertTrue(service.parse("[{\"text\":\"[]\",\"type\":\"other\"}]").isEmpty());
+        assertTrue(service.parse("[{\"description\":\"  \",\"amount\":1},"
+                + "{\"description\":\"Null amount\",\"amount\":null}]").isEmpty());
     }
 
     @Test
@@ -220,6 +237,14 @@ class AdapterTest {
                 new TestHttpClient(200, "[]"));
         assertTrue(successNullPrompt.generateTransactions(null).isEmpty());
 
+        TestHttpClient defaultEndpointClient = new TestHttpClient(200, "[]");
+        OpenAiFinanceService defaultEndpoint = new OpenAiFinanceService(
+                " ", null, null, defaultEndpointClient);
+        assertTrue(defaultEndpoint.generateTransactions(" ").isEmpty());
+        assertTrue(defaultEndpoint.generateTransactions(" prompt ").isEmpty());
+        assertEquals("https://delcom.org/api/v1/chat/completions",
+                defaultEndpointClient.lastRequest.uri().toString());
+
         Path missing = Path.of("target/missing-cashflow-source-" + System.nanoTime());
         FileStorage storage = new FileStorage("target/test-uploads");
         assertThrows(IllegalStateException.class,
@@ -260,6 +285,32 @@ class AdapterTest {
         assertEquals(1000, generated.get(5).getAmount());
         assertEquals("catatan", generated.get(6).getDescription());
         assertEquals(15000, generated.get(6).getAmount());
+    }
+
+    @Test
+    void inMemoryAiHandlesRemainingNumberWordsAndSeparators() {
+        InMemoryFinanceAiService ai = new InMemoryFinanceAiService();
+        var generated = ai.generateTransactions("""
+                Rp 1.000
+                Makan lima belas
+                Transfer puluh
+                Belanja ratus
+                Gaji 5 miliar
+                Belanja 1.5
+                Gaji 1. juta
+                Bonus 1.234 juta
+                Pemasukan 1.2.3 juta
+                """);
+
+        assertEquals(8, generated.size());
+        assertEquals(15, generated.get(0).getAmount());
+        assertEquals(10, generated.get(1).getAmount());
+        assertEquals(100, generated.get(2).getAmount());
+        assertEquals(5_000_000_000L, generated.get(3).getAmount());
+        assertEquals(15, generated.get(4).getAmount());
+        assertEquals(1_000_000, generated.get(5).getAmount());
+        assertEquals(1_234_000_000L, generated.get(6).getAmount());
+        assertEquals(123_000_000, generated.get(7).getAmount());
     }
 
     @Test

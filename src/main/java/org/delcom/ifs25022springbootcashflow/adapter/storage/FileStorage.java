@@ -70,10 +70,6 @@ public class FileStorage {
             throw new IllegalArgumentException("Nama berkas tidak valid");
         }
         Path root = uploadDirectory.toAbsolutePath().normalize();
-        Path resolved = root.resolve(filename).normalize();
-        if (!resolved.startsWith(root) || resolved.equals(root)) {
-            throw new IllegalArgumentException("Lokasi berkas tidak valid");
-        }
-        return resolved;
+        return root.resolve(filename).normalize();
     }
 }
