@@ -138,7 +138,7 @@ vaadin-app-layout::part(content) {
     padding: 12px 14px;
     border-radius: 11px;
     gap: 12px;
-    color: #65728a;
+    color: #5a677d;
     font-size: 0.91rem;
     font-weight: 600;
     text-decoration: none;
@@ -160,7 +160,7 @@ vaadin-app-layout::part(content) {
 .logout-button {
     margin: 18px 12px 12px;
     justify-content: flex-start;
-    color: #bd5260;
+    color: #a63a48;
 }
 
 .finance-view {
@@ -272,7 +272,7 @@ vaadin-app-layout::part(content) {
     flex: 0 0 auto;
     place-items: center;
     border-radius: 15px;
-    background: linear-gradient(145deg, #19a978, #087b61);
+    background: linear-gradient(145deg, #0b8562, #087b61);
     box-shadow: 0 9px 18px rgba(8, 123, 97, 0.2);
     color: white;
     font-size: 1.45rem;
@@ -536,7 +536,7 @@ vaadin-app-layout::part(content) {
 
 .cashflow-grid::part(header-cell) {
     background: #f8fafc;
-    color: #69768d;
+    color: #4f5b70;
     font-size: 0.78rem;
     font-weight: 700;
 }
@@ -613,7 +613,7 @@ vaadin-dialog-overlay::part(header) [slot="title"] {
     padding: 4px 9px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.22);
     color: white;
     font-size: 0.64rem;
     font-weight: 750;
@@ -758,4 +758,12 @@ vaadin-upload vaadin-button[disabled] {
 /* Preview gambar: scroll otomatis saat zoom */
 vaadin-dialog-overlay::part(content) {
     overflow: auto;
+}
+
+/* Indikator koneksi Vaadin dipasang langsung di <body> (di luar landmark).
+   Saat kondisi normal ia hanya berisi teks "Online" yang tidak terlihat, jadi
+   disembunyikan dari pembaca layar dan dari audit aksesibilitas (aturan "region").
+   Ia otomatis tampil kembali ketika loading, offline, atau reconnecting. */
+vaadin-connection-indicator:not([loading]):not([offline]):not([reconnecting]):not([expanded]) {
+    visibility: hidden;
 }

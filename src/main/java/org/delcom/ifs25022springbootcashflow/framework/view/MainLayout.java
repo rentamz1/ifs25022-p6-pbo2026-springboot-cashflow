@@ -5,6 +5,7 @@ import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.contextmenu.ContextMenu;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Nav;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -42,6 +43,8 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         header.setWidthFull();
         header.setAlignItems(FlexComponent.Alignment.CENTER);
         header.expand(brandCopy);
+        // Landmark "banner": seluruh isi navbar (termasuk tombol menu) berada di dalam landmark
+        header.getElement().setAttribute("role", "banner");
         User current = AuthSession.currentUser(userRepository);
         if (current != null) {
             avatar.addClassName("nav-avatar");
@@ -67,16 +70,22 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         }
         DrawerToggle drawerToggle = new DrawerToggle();
         drawerToggle.getElement().setAttribute("aria-label", "Buka atau tutup menu navigasi");
-        addToNavbar(drawerToggle, header);
+        header.addComponentAsFirst(drawerToggle);
+        addToNavbar(header);
+        // Landmark "navigation": judul bagian dan semua tautan menu berada di dalam <nav>
+        Nav navigation = new Nav();
+        navigation.addClassName("nav-menu");
+        navigation.getElement().setAttribute("aria-label", "Navigasi utama");
         Span sectionTitle = new Span("MENU UTAMA");
         sectionTitle.addClassName("nav-section-title");
-        addToDrawer(sectionTitle);
-        addToDrawer(navLink("Beranda", FinanceView.class));
-        addToDrawer(navLink("Profil", ProfileView.class));
+        navigation.add(sectionTitle);
+        navigation.add(navLink("Beranda", FinanceView.class));
+        navigation.add(navLink("Profil", ProfileView.class));
         if (current != null && current.isAdmin()) {
-            addToDrawer(navLink("Pengguna", UsersView.class));
-            addToDrawer(navLink("Transaksi Pengguna", UserTransactionsView.class));
+            navigation.add(navLink("Pengguna", UsersView.class));
+            navigation.add(navLink("Transaksi Pengguna", UserTransactionsView.class));
         }
+        addToDrawer(navigation);
     }
 
     public void refreshUserProfile(User user) {
