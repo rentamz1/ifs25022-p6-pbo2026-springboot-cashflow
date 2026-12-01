@@ -10,6 +10,7 @@ import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.delcom.ifs25022springbootcashflow.adapter.presenter.FinancePresenter;
 import org.delcom.ifs25022springbootcashflow.domain.entity.Transaction;
@@ -23,6 +24,7 @@ import org.delcom.ifs25022springbootcashflow.usecase.FinanceUseCase;
 import java.util.List;
 
 @Route(value = "user-transactions", layout = MainLayout.class)
+@PageTitle("Transaksi Pengguna - Cashflow")
 public class UserTransactionsView extends VerticalLayout implements BeforeEnterObserver {
     private final IUserRepository userRepository;
     private final FinanceUseCase financeUseCase;
@@ -33,6 +35,7 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
     public UserTransactionsView(IUserRepository userRepository, FinanceUseCase financeUseCase) {
         this.userRepository = userRepository;
         this.financeUseCase = financeUseCase;
+        getElement().setAttribute("role", "main");
     }
 
     @Override

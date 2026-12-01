@@ -370,7 +370,6 @@ pipeline {
 
                     def redeployResponse = sh(
                         script: '''
-                            set +x
                             set -e
 
                             curl -sS --fail-with-body \
@@ -419,7 +418,6 @@ pipeline {
 
                         def progressResponse = sh(
                             script: '''
-                                set +x
                                 set -e
 
                                 curl -sS --fail-with-body \

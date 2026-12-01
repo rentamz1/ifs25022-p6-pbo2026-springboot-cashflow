@@ -1,7 +1,7 @@
 package org.delcom.ifs25022springbootcashflow.framework.view;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 public class PageCard extends VerticalLayout {
@@ -9,7 +9,7 @@ public class PageCard extends VerticalLayout {
         addClassName("page-card");
         setPadding(true);
         setSpacing(true);
-        Span heading = new Span(title);
+        H2 heading = new H2(title);
         heading.addClassName("page-card-title");
         add(heading);
         add(content);

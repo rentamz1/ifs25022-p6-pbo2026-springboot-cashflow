@@ -21,6 +21,7 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.delcom.ifs25022springbootcashflow.adapter.presenter.FinancePresenter;
 import org.delcom.ifs25022springbootcashflow.adapter.storage.FileStorage;
@@ -45,7 +46,12 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 @Route(value = "", layout = MainLayout.class)
+@PageTitle("Keuangan - Cashflow")
 public class FinanceView extends VerticalLayout {
+    private record FinanceSnapshot(List<Transaction> visibleTransactions, long balance,
+                                   long income, long expenses, int transactionCount) {
+    }
+
     private final FinanceUseCase financeUseCase;
     private final IUserRepository userRepository;
     private final FinanceAiUseCase aiUseCase;
@@ -55,6 +61,7 @@ public class FinanceView extends VerticalLayout {
     private final ComboBox<TransactionTypeFilter> typeFilter = new ComboBox<>("Jenis");
     private final ComboBox<SortOption> sort = new ComboBox<>("Urutan");
     private final HorizontalLayout summary = new HorizontalLayout();
+    private long refreshGeneration;
 
     public FinanceView(FinanceUseCase financeUseCase, IUserRepository userRepository,
                        FinanceAiUseCase aiUseCase, FileStorage fileStorage) {
@@ -63,14 +70,18 @@ public class FinanceView extends VerticalLayout {
         this.aiUseCase = aiUseCase;
         this.fileStorage = fileStorage;
 
+        getElement().setAttribute("role", "main");
         setSizeFull();
         addClassName("finance-view");
         summary.addClassName("summary-grid");
         summary.setWidthFull();
         summary.setSpacing(false);
+        search.setLabel("Cari keterangan");
         search.setPlaceholder("Cari keterangan...");
         search.setClearButtonVisible(true);
-        search.setPrefixComponent(VaadinIcon.SEARCH.create());
+        Icon searchIcon = VaadinIcon.SEARCH.create();
+        searchIcon.getElement().setAttribute("aria-hidden", "true");
+        search.setPrefixComponent(searchIcon);
         typeFilter.setItems(TransactionTypeFilter.values());
         typeFilter.setItemLabelGenerator(TransactionTypeFilter::label);
         typeFilter.setValue(TransactionTypeFilter.ALL);
@@ -140,32 +151,60 @@ public class FinanceView extends VerticalLayout {
         listCard.setMinHeight("420px");
         add(intro, new PageCard("Ringkasan Keuangan", summary), listCard);
         setFlexGrow(1, listCard);
+        Span loadingSummary = new Span("Memuat ringkasan keuangan...");
+        loadingSummary.getElement().setAttribute("role", "status");
+        summary.add(loadingSummary);
         refresh();
     }
 
     private void refresh() {
         User user = AuthSession.currentUser(userRepository);
-        if (user == null) return;
-        try {
-            grid.setItems(financeUseCase.listTransactions(user.getId(),
-                    search.getValue(), typeFilter.getValue(), sort.getValue()));
-            List<Transaction> all = financeUseCase.listTransactions(user.getId());
-            long balance = financeUseCase.getBalance(user.getId());
-            long income = 0;
-            long expense = 0;
-            for (Transaction transaction : all) {
-                if (transaction.getType() == TransactionType.INCOME) {
-                    income += transaction.getAmount();
-                } else {
-                    expense += transaction.getAmount();
-                }
-            }
-            summary.removeAll();
-            summary.add(card("Saldo", balance), card("Pemasukan", income),
-                    card("Pengeluaran", expense), card("Jumlah Transaksi", all.size()));
-        } catch (DomainException exception) {
-            notify(exception.getMessage(), NotificationVariant.LUMO_ERROR);
+        if (user == null) {
+            return;
         }
+
+        int userId = user.getId();
+        String searchValue = search.getValue();
+        TransactionTypeFilter selectedType = typeFilter.getValue();
+        SortOption selectedSort = sort.getValue();
+        long requestGeneration = ++refreshGeneration;
+        UI ui = UI.getCurrent();
+
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                List<Transaction> visible = financeUseCase.listTransactions(userId, searchValue,
+                        selectedType, selectedSort);
+                List<Transaction> all = financeUseCase.listTransactions(userId);
+                long balance = financeUseCase.getBalance(userId);
+                long income = 0;
+                long expense = 0;
+                for (Transaction transaction : all) {
+                    if (transaction.getType() == TransactionType.INCOME) {
+                        income += transaction.getAmount();
+                    } else {
+                        expense += transaction.getAmount();
+                    }
+                }
+                return new FinanceSnapshot(visible, balance, income, expense, all.size());
+            } catch (DomainException exception) {
+                throw new CompletionException(exception);
+            }
+        }).whenComplete((snapshot, error) -> ui.access(() -> {
+            if (requestGeneration != refreshGeneration) {
+                return;
+            }
+            if (error != null) {
+                notify(errorMessage(error, "Gagal memuat data keuangan"),
+                        NotificationVariant.LUMO_ERROR);
+                return;
+            }
+            grid.setItems(snapshot.visibleTransactions());
+            summary.removeAll();
+            summary.add(card("Saldo", snapshot.balance()),
+                    card("Pemasukan", snapshot.income()),
+                    card("Pengeluaran", snapshot.expenses()),
+                    card("Jumlah Transaksi", snapshot.transactionCount()));
+        }));
     }
 
     private Div card(String title, long value) {
@@ -186,6 +225,7 @@ public class FinanceView extends VerticalLayout {
             default -> VaadinIcon.WALLET.create();
         };
         icon.addClassName("summary-icon");
+        icon.getElement().setAttribute("aria-hidden", "true");
         icon.addClassName(switch (title) {
             case "Pemasukan" -> "income-icon";
             case "Pengeluaran" -> "expense-icon";
@@ -230,6 +270,8 @@ public class FinanceView extends VerticalLayout {
                 ? "Pemasukan" : "Pengeluaran");
         MemoryBuffer buffer = new MemoryBuffer();
         Upload upload = new Upload(buffer);
+        upload.setUploadButton(new Button("Pilih bukti transaksi"));
+        upload.setDropLabel(new Span("Letakkan bukti transaksi di sini"));
         upload.setAcceptedFileTypes("image/jpeg", "image/png", "image/webp");
         if (existing != null) {
             description.setValue(existing.getDescription());

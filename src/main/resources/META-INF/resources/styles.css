@@ -64,7 +64,7 @@ vaadin-app-layout::part(content) {
 }
 
 .app-subtitle {
-    color: #8290a8;
+    color: #58657a;
     font-size: 0.76rem;
 }
 
@@ -118,14 +118,14 @@ vaadin-app-layout::part(content) {
 }
 
 .nav-user-role {
-    color: #8290a8;
+    color: #58657a;
     font-size: 0.68rem;
 }
 
 .nav-section-title {
     display: block;
     margin: 28px 20px 10px;
-    color: #99a4b7;
+    color: #5e6b80;
     font-size: 0.68rem;
     font-weight: 750;
     letter-spacing: 0.12em;
@@ -186,7 +186,7 @@ vaadin-app-layout::part(content) {
 }
 
 .page-introduction {
-    color: #78859b;
+    color: #58657a;
     font-size: 0.94rem;
 }
 
@@ -293,7 +293,7 @@ vaadin-app-layout::part(content) {
 }
 
 .login-brand-caption {
-    color: #91a096;
+    color: #5f6b63;
     font-size: 0.62rem;
     font-weight: 750;
     letter-spacing: 0.12em;
@@ -315,7 +315,7 @@ vaadin-app-layout::part(content) {
 
 .auth-subtitle {
     margin-bottom: 8px;
-    color: #7d899e;
+    color: #58657a;
     font-size: 0.9rem;
     line-height: 1.55;
 }
@@ -361,7 +361,7 @@ vaadin-app-layout::part(content) {
 .login-keyboard-hint {
     align-self: center;
     margin-top: -7px;
-    color: #8b97a5;
+    color: #566274;
     font-size: 0.76rem;
 }
 
@@ -394,6 +394,7 @@ vaadin-app-layout::part(content) {
 }
 
 .page-card-title {
+    margin: 0;
     color: #283650;
     font-size: 1.08rem;
     font-weight: 720;
@@ -428,13 +429,13 @@ vaadin-app-layout::part(content) {
 .income-card {
     background: linear-gradient(135deg, #eaf8f1, #f7fcf9);
     border-color: #d7f0e5;
-    color: #16875d;
+    color: #117549;
 }
 
 .expense-card {
     background: linear-gradient(135deg, #fff2f0, #fff9f8);
     border-color: #ffe4df;
-    color: #bd5b4c;
+    color: #a64437;
 }
 
 .count-card {
@@ -444,7 +445,7 @@ vaadin-app-layout::part(content) {
 }
 
 .summary-label {
-    color: #758198;
+    color: #566274;
     font-size: 0.82rem;
     font-weight: 600;
 }
@@ -564,7 +565,7 @@ vaadin-app-layout::part(content) {
 }
 
 .ai-guidance {
-    color: #78859b;
+    color: #58657a;
     font-size: 0.84rem;
     line-height: 1.5;
 }
@@ -586,7 +587,12 @@ vaadin-button {
 }
 
 vaadin-button[theme~="primary"] {
-    --vaadin-button-background: #0a906a;
+    --vaadin-button-background: #087b61;
+    --vaadin-button-text-color: white;
+}
+
+vaadin-button[theme~="success"] {
+    --vaadin-button-background: #087b61;
     --vaadin-button-text-color: white;
 }
 
@@ -696,11 +702,21 @@ vaadin-drawer-toggle[disabled] {
     object-fit: cover;
     border-radius: 8px;
     border: 1px solid #dfe3ea;
-    cursor: pointer;
+}
+
+.proof-thumbnail-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+}
+
+.proof-thumbnail-button:focus-visible {
+    outline: 3px solid #087b61;
+    outline-offset: 2px;
 }
 
 .proof-empty {
-    color: #8a94a8;
+    color: #566274;
 }
 
 /* Indikator loading global Vaadin: glowing bar di atas layar */

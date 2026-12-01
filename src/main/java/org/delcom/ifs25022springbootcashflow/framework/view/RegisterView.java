@@ -4,7 +4,7 @@ import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
@@ -14,6 +14,7 @@ import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import org.delcom.ifs25022springbootcashflow.domain.entity.User;
@@ -26,11 +27,13 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 @Route("register")
+@PageTitle("Daftar - Cashflow")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
     private final IUserRepository userRepository;
 
     public RegisterView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;
+        getElement().setAttribute("role", "main");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
         setSizeFull();
@@ -92,7 +95,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         Div brand = new Div(brandMark, brandCopy);
         brand.addClassName("login-brand");
 
-        H2 title = new H2("Mulai kelola keuangan");
+        H1 title = new H1("Mulai kelola keuangan");
         title.addClassName("auth-title");
         Span subtitle = new Span("Buat akun untuk mencatat pemasukan dan pengeluaran Anda.");
         subtitle.addClassName("auth-subtitle");

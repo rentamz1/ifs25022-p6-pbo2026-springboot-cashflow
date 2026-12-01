@@ -65,7 +65,9 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
             refreshUserProfile(current);
             header.add(userBadge);
         }
-        addToNavbar(new DrawerToggle(), header);
+        DrawerToggle drawerToggle = new DrawerToggle();
+        drawerToggle.getElement().setAttribute("aria-label", "Buka atau tutup menu navigasi");
+        addToNavbar(drawerToggle, header);
         Span sectionTitle = new Span("MENU UTAMA");
         sectionTitle.addClassName("nav-section-title");
         addToDrawer(sectionTitle);

@@ -21,6 +21,19 @@ spring:
 
 server:
   port: ${APP_PORT:${PORT:8080}}
+  http2:
+    enabled: true
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types:
+      - text/html
+      - text/xml
+      - text/plain
+      - text/css
+      - text/javascript
+      - application/javascript
+      - application/json
   servlet:
     session:
       timeout: 8h

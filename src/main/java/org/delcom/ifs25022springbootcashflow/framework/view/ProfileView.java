@@ -4,6 +4,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.progressbar.ProgressBar;
@@ -13,6 +14,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.PageTitle;
 import org.delcom.ifs25022springbootcashflow.adapter.storage.FileStorage;
 import org.delcom.ifs25022springbootcashflow.domain.entity.User;
 import org.delcom.ifs25022springbootcashflow.domain.exception.DomainException;
@@ -28,9 +30,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 @Route(value = "profile", layout = MainLayout.class)
+@PageTitle("Profil - Cashflow")
 public class ProfileView extends VerticalLayout {
     public ProfileView(IUserRepository repository, UserUseCase userUseCase,
                        FileStorage fileStorage) {
+        getElement().setAttribute("role", "main");
         User user = AuthSession.currentUser(repository);
         TextField fullName = new TextField("Nama lengkap",
                 user == null ? "" : user.getFullName());
@@ -40,11 +44,14 @@ public class ProfileView extends VerticalLayout {
         String[] photoPath = {initialPhotoPath};
         Image photo = new Image(initialPhotoPath == null ? "" : "/uploads/" + initialPhotoPath,
                 "Foto profil");
+        photo.setAlt("Foto profil");
         photo.addClassName("profile-photo-preview");
         photo.setVisible(initialPhotoPath != null && !initialPhotoPath.isBlank());
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload photoUpload = new Upload(buffer);
+        photoUpload.setUploadButton(new Button("Pilih foto profil"));
+        photoUpload.setDropLabel(new Span("Letakkan foto profil di sini"));
         photoUpload.setAcceptedFileTypes("image/jpeg", "image/png");
         photoUpload.setMaxFiles(1);
         photoUpload.setMaxFileSize(5 * 1024 * 1024);

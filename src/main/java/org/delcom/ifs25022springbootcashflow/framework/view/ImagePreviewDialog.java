@@ -20,6 +20,7 @@ public class ImagePreviewDialog extends Dialog {
         getHeader().add(badge);
 
         image = new Image(src, "Bukti transaksi");
+        image.setAlt("Bukti transaksi");
         image.setWidth("100%");
         image.getStyle().set("max-height", "65vh").set("object-fit", "contain");
         image.getStyle().set("cursor", "pointer");

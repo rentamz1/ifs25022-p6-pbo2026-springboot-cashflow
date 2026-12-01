@@ -8,6 +8,7 @@ import java.util.Map;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.delcom.ifs25022springbootcashflow.domain.entity.User;
 import org.delcom.ifs25022springbootcashflow.domain.repository.IUserRepository;
@@ -15,6 +16,7 @@ import org.delcom.ifs25022springbootcashflow.framework.auth.AuthSession;
 import org.delcom.ifs25022springbootcashflow.usecase.UserUseCase;
 
 @Route(value = "users", layout = MainLayout.class)
+@PageTitle("Pengguna - Cashflow")
 public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     private final IUserRepository userRepository;
     private final UserUseCase userUseCase;
@@ -22,6 +24,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     public UsersView(IUserRepository userRepository, UserUseCase userUseCase) {
         this.userRepository = userRepository;
         this.userUseCase = userUseCase;
+        getElement().setAttribute("role", "main");
     }
 
     @Override
