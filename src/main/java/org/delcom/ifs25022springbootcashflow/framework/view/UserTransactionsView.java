@@ -35,7 +35,6 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
     public UserTransactionsView(IUserRepository userRepository, FinanceUseCase financeUseCase) {
         this.userRepository = userRepository;
         this.financeUseCase = financeUseCase;
-        getElement().setAttribute("role", "main");
     }
 
     @Override

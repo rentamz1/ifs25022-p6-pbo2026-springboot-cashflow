@@ -34,7 +34,6 @@ import java.util.concurrent.CompletionException;
 public class ProfileView extends VerticalLayout {
     public ProfileView(IUserRepository repository, UserUseCase userUseCase,
                        FileStorage fileStorage) {
-        getElement().setAttribute("role", "main");
         User user = AuthSession.currentUser(repository);
         TextField fullName = new TextField("Nama lengkap",
                 user == null ? "" : user.getFullName());

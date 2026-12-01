@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -24,12 +25,14 @@ class LoadingIndicatorInitListenerTest {
         LoadingIndicatorInitListener.customizeIndexHtml(response);
 
         assertEquals("id", document.selectFirst("html").attr("lang"));
-        assertEquals("Cashflow - Catatan Keuangan Pribadi",
+        assertEquals("Cashflow - Pengelolaan Keuangan",
                 document.selectFirst("title").text());
-        assertEquals("Aplikasi pencatat transaksi keuangan pribadi Cashflow untuk mengelola pemasukan, pengeluaran, dan saldo secara real-time.",
+        assertEquals("Aplikasi pencatat transaksi keuangan pribadi Cashflow untuk mengelola pemasukan, pengeluaran, dan saldo.",
                 document.selectFirst("meta[name=description]").attr("content"));
         assertNotNull(document.selectFirst("link[rel=preload][href=/styles.css][as=style]"));
         assertNotNull(document.selectFirst("style[data-cashflow-critical]"));
+        assertTrue(document.selectFirst("script[data-cashflow-landmarks]")
+                .data().contains("&&"));
         verify(vaadinResponse).setHeader(
                 "Cache-Control", "no-cache, no-store, must-revalidate");
         verify(vaadinResponse).setHeader("Pragma", "no-cache");

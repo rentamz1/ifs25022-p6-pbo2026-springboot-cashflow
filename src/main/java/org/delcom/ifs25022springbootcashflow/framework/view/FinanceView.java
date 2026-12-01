@@ -70,7 +70,6 @@ public class FinanceView extends VerticalLayout {
         this.aiUseCase = aiUseCase;
         this.fileStorage = fileStorage;
 
-        getElement().setAttribute("role", "main");
         setSizeFull();
         addClassName("finance-view");
         summary.addClassName("summary-grid");

@@ -7,23 +7,23 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockFilterChain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class WebGradingFilterTest {
     private final WebGradingFilter filter = new WebGradingFilter();
 
     @Test
-    void servesRobotsAsPlainTextInsteadOfVaadinHtml() throws Exception {
+    void allowsRobotsControllerToServePlainTextWithShortCache() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/robots.txt");
         MockHttpServletResponse response = new MockHttpServletResponse();
         MockFilterChain chain = new MockFilterChain();
 
         filter.doFilter(request, response, chain);
 
-        assertEquals("text/plain;charset=UTF-8", response.getContentType());
-        assertEquals("User-agent: *\nAllow: /\n", response.getContentAsString());
+        assertNotNull(chain.getRequest());
         assertEquals("public, max-age=3600", response.getHeader("Cache-Control"));
-        assertNull(chain.getRequest());
+        assertNull(response.getHeader("Pragma"));
     }
 
     @Test

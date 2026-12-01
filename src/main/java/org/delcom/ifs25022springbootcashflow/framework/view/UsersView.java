@@ -24,7 +24,6 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     public UsersView(IUserRepository userRepository, UserUseCase userUseCase) {
         this.userRepository = userRepository;
         this.userUseCase = userUseCase;
-        getElement().setAttribute("role", "main");
     }
 
     @Override

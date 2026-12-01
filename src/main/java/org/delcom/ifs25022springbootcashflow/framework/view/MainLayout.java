@@ -1,10 +1,13 @@
 package org.delcom.ifs25022springbootcashflow.framework.view;
 
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.contextmenu.ContextMenu;
+import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Nav;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -43,8 +46,6 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         header.setWidthFull();
         header.setAlignItems(FlexComponent.Alignment.CENTER);
         header.expand(brandCopy);
-        // Landmark "banner": seluruh isi navbar (termasuk tombol menu) berada di dalam landmark
-        header.getElement().setAttribute("role", "banner");
         User current = AuthSession.currentUser(userRepository);
         if (current != null) {
             avatar.addClassName("nav-avatar");
@@ -71,7 +72,8 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         DrawerToggle drawerToggle = new DrawerToggle();
         drawerToggle.getElement().setAttribute("aria-label", "Buka atau tutup menu navigasi");
         header.addComponentAsFirst(drawerToggle);
-        addToNavbar(header);
+        Header navbarHeader = new Header(header);
+        addToNavbar(navbarHeader);
         // Landmark "navigation": judul bagian dan semua tautan menu berada di dalam <nav>
         Nav navigation = new Nav();
         navigation.addClassName("nav-menu");
@@ -96,6 +98,11 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         avatar.setName(displayName);
         avatar.setImage(user.getPhotoPath() == null || user.getPhotoPath().isBlank()
                 ? "" : "/uploads/" + user.getPhotoPath());
+    }
+
+    @Override
+    public void setContent(Component content) {
+        super.setContent(new Main(content));
     }
 
     private RouterLink navLink(String label, Class<? extends com.vaadin.flow.component.Component> target) {

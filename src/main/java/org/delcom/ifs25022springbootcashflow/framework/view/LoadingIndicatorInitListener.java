@@ -4,6 +4,7 @@ import com.vaadin.flow.server.VaadinResponse;
 import com.vaadin.flow.server.ServiceInitEvent;
 import com.vaadin.flow.server.VaadinServiceInitListener;
 import com.vaadin.flow.server.communication.IndexHtmlResponse;
+import org.jsoup.nodes.DataNode;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
@@ -34,7 +35,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
             if (title == null) {
                 title = head.appendElement("title");
             }
-            title.text("Cashflow - Catatan Keuangan Pribadi");
+            title.text("Cashflow - Pengelolaan Keuangan");
         }
 
         Element description = head.selectFirst("meta[name=description]");
@@ -43,7 +44,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
         }
         if (description.attr("content").isBlank()) {
             description.attr("content",
-                    "Aplikasi pencatat transaksi keuangan pribadi Cashflow untuk mengelola pemasukan, pengeluaran, dan saldo secara real-time.");
+                    "Aplikasi pencatat transaksi keuangan pribadi Cashflow untuk mengelola pemasukan, pengeluaran, dan saldo.");
         }
 
         if (head.selectFirst("link[rel=preload][href=/styles.css][as=style]") == null) {
@@ -57,7 +58,19 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
                     .attr("data-cashflow-critical", "true")
                     .appendText("html,body,#outlet{min-height:100%;margin:0}"
                             + "body{background:#f8fafc;color:#17223b}"
-                            + "#outlet{min-height:100vh}");
+                            + "#outlet{min-height:100vh}"
+                            + ".auth-card,.page-card{background:#fff}");
+        }
+
+        if (head.selectFirst("script[data-cashflow-landmarks]") == null) {
+            Element landmarkScript = head.appendElement("script")
+                    .attr("data-cashflow-landmarks", "true");
+            landmarkScript.appendChild(new DataNode("document.addEventListener('DOMContentLoaded',()=>{"
+                            + "const attach=()=>{const indicator=document.querySelector('vaadin-connection-indicator');"
+                            + "const main=document.querySelector('main,[role=\"main\"]');"
+                            + "if(indicator&&main&& !main.contains(indicator))main.append(indicator);};"
+                            + "attach();new MutationObserver(attach).observe(document.body,"
+                            + "{childList:true,subtree:true});});"));
         }
 
         VaadinResponse vaadinResponse = response.getVaadinResponse();
